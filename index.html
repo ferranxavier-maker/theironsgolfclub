@@ -176,7 +176,7 @@
 /* Visitas (26/12/2026): suma 1 al total del día. Sin cookies y sin guardar quién entra. */
 (function () {
   try {
-    if (/[?&]nocontar\b/.test(location.search)) localStorage.setItem('tj_nocuenta', 'true');
+    if (/[?&]nocontar\b/.test(location.search)) { localStorage.setItem('tj_nocuenta', 'true'); if (/(^|\.)theironsgolfclub\.com$/.test(location.hostname)) location.replace('https://members.theironsgolfclub.com/?nocontar'); }
     if (!/(^|\.)theironsgolfclub\.com$/.test(location.hostname) || navigator.webdriver || localStorage.getItem('tj_capi') || localStorage.getItem('tj_nocuenta')) return;
     fetch('https://the-irons-82922-default-rtdb.europe-west1.firebasedatabase.app/visitas/' + new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Madrid' }) + '/web-portada.json?print=silent',
       { method: 'PUT', keepalive: true, body: '{".sv":{"increment":1}}' }).catch(function () {});
