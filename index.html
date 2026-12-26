@@ -172,5 +172,15 @@
   </div>
 </footer>
 
+<script>
+/* Visitas (26/12/2026): suma 1 al total del día. Sin cookies y sin guardar quién entra. */
+(function () {
+  try {
+    if (!/(^|\.)theironsgolfclub\.com$/.test(location.hostname) || navigator.webdriver || localStorage.getItem('tj_capi')) return;
+    fetch('https://the-irons-82922-default-rtdb.europe-west1.firebasedatabase.app/visitas/' + new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Madrid' }) + '/web-portada.json?print=silent',
+      { method: 'PUT', keepalive: true, body: '{".sv":{"increment":1}}' }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
